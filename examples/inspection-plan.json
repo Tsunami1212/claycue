@@ -1,0 +1,15 @@
+{
+  "title": "装卸口的道具",
+  "notes": "在演员路线以外搭一架近景可读的检验架，旁边放两根护柱。接受后两组道具可分别移动。",
+  "groups": [
+    {"name":"检验架","position":[-3.15,0,0.35],"color":"#a3b0a7","parts":[
+      {"shape":{"op":"box","size":[1.55,0.08,0.62]},"at":[0,0.22,0],"repeat":{"count":3,"offset":[0,0.58,0]}},
+      {"shape":{"op":"box","size":[0.08,1.7,0.08]},"at":[-0.69,0.85,-0.24],"repeat":{"count":2,"offset":[1.38,0,0]}},
+      {"shape":{"op":"box","size":[0.08,1.7,0.08]},"at":[-0.69,0.85,0.24],"repeat":{"count":2,"offset":[1.38,0,0]}}
+    ]},
+    {"name":"防撞护柱","position":[-2.65,0,-3.45],"color":"#baaa8e","parts":[
+      {"shape":{"op":"cone","radiusBottom":0.12,"radiusTop":0.12,"depth":0.88,"segments":12},"at":[0,0.44,0],"repeat":{"count":2,"offset":[0.85,0,0]}},
+      {"shape":{"op":"cone","radiusBottom":0.23,"radiusTop":0.23,"depth":0.07,"segments":12},"at":[0,0.035,0],"repeat":{"count":2,"offset":[0.85,0,0]}}
+    ]}
+  ]
+}

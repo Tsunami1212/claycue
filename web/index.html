@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#171916">
+  <title>ClayCue 排演台</title>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/desk.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#monitor">跳到场景监视器</a>
+  <header class="masthead">
+    <h1 class="brand" aria-label="ClayCue 排演台">
+      <img class="brand-mark" src="/mark.svg" width="39" height="39" alt="">
+      <span class="wordmark" lang="en">Clay<i>Cue</i></span>
+      <span class="brand-name">排演台</span>
+    </h1>
+    <div class="project-field">
+      <label for="scene-title">项目</label>
+      <div class="title-wrap">
+        <input id="scene-title" type="text" autocomplete="off" spellcheck="false" placeholder="未命名排演">
+        <svg class="icon title-pencil" aria-hidden="true"><use href="/icons.svg#edit"/></svg>
+      </div>
+      <span id="save-indicator" class="save-state"></span>
+    </div>
+    <div class="history-ops" role="group" aria-label="编辑历史">
+      <button id="undo" class="icon-button" type="button" aria-label="撤销编辑" title="撤销编辑" disabled>
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#undo"/></svg>
+      </button>
+      <button id="redo" class="icon-button" type="button" aria-label="重做编辑" title="重做编辑" disabled>
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#redo"/></svg>
+      </button>
+    </div>
+    <div class="file-ops" role="group" aria-label="项目文件">
+      <button id="new-project" class="header-action" type="button" title="新建空场景" aria-label="新建空场景">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg><span>新建</span>
+      </button>
+      <button id="open-file" class="header-action" type="button" aria-label="打开项目文件" title="打开项目文件">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#open"/></svg><span>打开</span>
+      </button>
+      <input id="project-file" type="file" accept=".json,.claycue,application/json" aria-label="选择项目文件" hidden>
+      <button id="save-file" class="header-action" type="button" aria-label="保存项目文件" title="保存项目文件">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#save"/></svg><span>保存</span>
+      </button>
+      <button id="export" class="header-export" type="button" aria-label="导出 MP4 视频" title="按镜头序列导出 MP4">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#export"/></svg><span>导出 <b lang="en">MP4</b></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="jump-bar" aria-label="跳到工作台区域">
+    <a href="#monitor">监看</a><a href="#sequence">镜头序列</a><a href="#inspector">检查器</a><a href="#outliner">场景清单</a>
+  </nav>
+
+  <main class="desk">
+    <section class="monitor-area" id="monitor" aria-labelledby="monitor-title" tabindex="-1">
+      <header class="section-head monitor-head">
+        <div class="head-title">
+          <svg class="icon section-icon" aria-hidden="true"><use href="/icons.svg#stage"/></svg>
+          <h2 id="monitor-title">场景监视器</h2>
+          <span class="section-en" lang="en">Monitor</span>
+        </div>
+        <div class="view-modes" role="group" aria-label="监看视角">
+          <button id="view-free" type="button" aria-pressed="true" aria-controls="viewport">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#orbit"/></svg>自由视角
+          </button>
+          <button id="view-shot" type="button" aria-pressed="false" aria-controls="viewport">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#camera"/></svg>镜头视角
+          </button>
+        </div>
+      </header>
+      <div class="monitor-bezel">
+        <div class="picture">
+          <canvas id="viewport" width="960" height="540" role="img" aria-label="排演场景监看画面。使用下方按钮调整自由视角，用时间线检查演员走位。">
+            当前浏览器无法显示画布。仍可在场景清单中选择对象，查看或修改数值。
+          </canvas>
+          <span class="registration top-left" aria-hidden="true"></span>
+          <span class="registration top-right" aria-hidden="true"></span>
+          <span class="registration bottom-left" aria-hidden="true"></span>
+          <span class="registration bottom-right" aria-hidden="true"></span>
+          <div class="monitor-readout shot-readout">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#camera"/></svg>
+            <span id="monitor-shot">自由视角</span>
+          </div>
+          <div class="monitor-readout frame-readout">
+            <span class="readout-unit" lang="en">FR</span><span id="frame-counter">—</span>
+          </div>
+        </div>
+      </div>
+      <div class="view-tools" role="group" aria-label="自由视角控制">
+        <span class="tools-caption">取景控制</span>
+        <div class="tool-group">
+          <button id="orbit-left" class="icon-button" type="button" aria-label="向左环绕" title="向左环绕">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#orbit-left"/></svg>
+          </button>
+          <button id="orbit-right" class="icon-button" type="button" aria-label="向右环绕" title="向右环绕">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#orbit-right"/></svg>
+          </button>
+        </div>
+        <div class="tool-group">
+          <button id="zoom-out" class="icon-button" type="button" aria-label="拉远视角" title="拉远视角">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#zoom-out"/></svg>
+          </button>
+          <button id="zoom-in" class="icon-button" type="button" aria-label="拉近视角" title="拉近视角">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#zoom-in"/></svg>
+          </button>
+        </div>
+        <button id="frame-fit" class="fit-button" type="button" title="恢复自由视角的默认取景">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#fit"/></svg>取景复位
+        </button>
+      </div>
+    </section>
+
+    <section class="sequence-area" id="sequence" aria-labelledby="sequence-title" tabindex="-1">
+      <header class="section-head">
+        <div class="head-title">
+          <svg class="icon section-icon" aria-hidden="true"><use href="/icons.svg#sequence"/></svg>
+          <h2 id="sequence-title">镜头序列</h2>
+          <span class="section-en" lang="en">Sequence</span>
+        </div>
+        <button id="insert-shot" class="minor-action" type="button" title="在当前帧用自由视角插入镜头">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg>插入镜头
+        </button>
+      </header>
+      <div class="timeline">
+        <div class="transport">
+          <button id="play" class="play-button" type="button" aria-pressed="false">播放</button>
+          <span id="timecode" class="timecode" role="timer" aria-label="当前时间码" aria-live="off">00:00:00:00</span>
+        </div>
+        <div class="scrubber">
+          <div class="ruler-labels" aria-hidden="true"><span>IN</span><span>25%</span><span>50%</span><span>75%</span><span>OUT</span></div>
+          <label class="sr-only" for="frame">播放头位置（帧）</label>
+          <input id="frame" class="frame-range" type="range" min="0" max="0" step="1" value="0">
+        </div>
+      </div>
+      <div id="shot-list" class="shot-list" role="group" aria-label="选择镜头"></div>
+    </section>
+
+    <aside class="inspector-area" id="inspector" aria-labelledby="inspector-title" tabindex="-1">
+      <header class="section-head">
+        <div class="head-title">
+          <svg class="icon section-icon" aria-hidden="true"><use href="/icons.svg#inspect"/></svg>
+          <h2 id="inspector-title">检查器</h2>
+          <span class="section-en" lang="en">Inspector</span>
+        </div>
+      </header>
+      <div class="pane-switch" role="group" aria-label="选择检查器内容">
+        <button id="pane-agent" type="button" data-pane="agent" aria-controls="agent-panel" aria-pressed="true">布景提案</button>
+        <button id="pane-object" type="button" data-pane="object" aria-controls="object-panel" aria-pressed="false">对象</button>
+        <button id="pane-shot" type="button" data-pane="shot" aria-controls="shot-panel" aria-pressed="false">镜头</button>
+      </div>
+      <section id="agent-panel" class="pane-body" data-panel="agent" aria-labelledby="pane-agent">
+        <div class="pane-intro">
+          <h3>规划布景</h3>
+          <p>给场景添布景，保留演员走位和原有镜头。</p>
+        </div>
+        <div class="field">
+          <label for="mode">规划方式</label>
+          <span class="select-wrap">
+            <select id="mode">
+              <option value="sample" selected>本地示例（不调用模型）</option>
+              <option value="model">使用已配置的模型</option>
+            </select>
+            <svg class="icon select-end" aria-hidden="true"><use href="/icons.svg#chevron"/></svg>
+          </span>
+        </div>
+        <div class="field">
+          <label for="prompt">布景描述</label>
+          <textarea id="prompt" rows="3" placeholder="例如：靠后墙放一排长椅，演员之间留出通道。">在后方搭一间候车厅，加一排长椅，中央留出通道。</textarea>
+        </div>
+        <details class="reference-fold">
+          <summary>
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#paperclip"/></svg>
+            <span>添加参考图</span><small>可选</small>
+            <svg class="icon fold-arrow" aria-hidden="true"><use href="/icons.svg#chevron"/></svg>
+          </summary>
+          <div class="reference-fields">
+            <label for="reference">参考图 <span class="field-unit" lang="en">PNG / JPEG</span></label>
+            <input id="reference" type="file" accept="image/png,image/jpeg">
+            <label class="consent-line" for="reference-consent">
+              <input id="reference-consent" type="checkbox"><span>在模型模式下，允许将此图发送给配置的模型服务。</span>
+            </label>
+          </div>
+        </details>
+        <button id="plan" class="primary-action" type="button">
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#set"/></svg>
+          <span>生成布景提案</span>
+          <svg class="icon action-end" aria-hidden="true"><use href="/icons.svg#forward"/></svg>
+        </button>
+        <section class="proposal" aria-labelledby="proposal-title">
+          <div class="proposal-heading"><h4 id="proposal-title">提案预览</h4><span id="agent-badge"></span></div>
+          <div id="plan-body" class="proposal-body">尚无提案。生成后可检查方案，再用 Blender 预览。</div>
+          <button id="run-blender" class="secondary-action full" type="button" disabled>
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#cube"/></svg>用 Blender 生成预览
+          </button>
+          <div class="review-actions">
+            <button id="accept" class="secondary-action" type="button" disabled>
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#check"/></svg>采用布景
+            </button>
+            <button id="discard" class="plain-action" type="button" disabled>放弃提案</button>
+          </div>
+        </section>
+      </section>
+      <section id="object-panel" class="pane-body" data-panel="object" aria-labelledby="pane-object" hidden>
+        <div class="pane-intro">
+          <h3 id="object-heading">对象属性</h3>
+          <p>从场景清单选择对象。X、Z 是地面坐标，单位为米。</p>
+        </div>
+        <form id="property-form" class="edit-form">
+          <div class="field"><label for="object-name">对象名称</label><input id="object-name" type="text" autocomplete="off" required></div>
+          <fieldset class="coordinate-fields">
+            <legend>位置 <span>演员起点</span></legend>
+            <div class="two-fields">
+              <div class="axis-input"><label for="pos-x" aria-label="位置 X（米）">X</label><input id="pos-x" type="number" step="any" required></div>
+              <div class="axis-input"><label for="pos-z" aria-label="位置 Z（米）">Z</label><input id="pos-z" type="number" step="any" required></div>
+            </div>
+          </fieldset>
+          <fieldset id="actor-end-fields" class="coordinate-fields">
+            <legend>走位终点</legend>
+            <div class="two-fields">
+              <div class="axis-input"><label for="end-x" aria-label="走位终点 X（米）">X</label><input id="end-x" type="number" step="any"></div>
+              <div class="axis-input"><label for="end-z" aria-label="走位终点 Z（米）">Z</label><input id="end-z" type="number" step="any"></div>
+            </div>
+          </fieldset>
+          <div class="field"><label for="yaw">朝向 <span class="field-unit">度 °</span></label><input id="yaw" type="number" step="any"></div>
+          <button class="primary-action form-submit" type="submit">应用对象修改</button>
+          <button id="remove-object" class="remove-action" type="button">移除对象</button>
+        </form>
+      </section>
+      <section id="shot-panel" class="pane-body" data-panel="shot" aria-labelledby="pane-shot" hidden>
+        <div class="pane-intro">
+          <h3>镜头参数</h3>
+          <p>从镜头序列选择镜头，设置它从哪一帧切入，以及能看多宽。</p>
+        </div>
+        <form id="shot-form" class="edit-form">
+          <div class="field"><label for="shot-name">镜头名称</label><input id="shot-name" type="text" autocomplete="off" required></div>
+          <div class="two-fields">
+            <div class="field"><label for="shot-start">切入帧</label><input id="shot-start" type="number" min="0" step="1" required></div>
+            <div class="field"><label for="shot-fov">垂直视野 <span class="field-unit">度 °</span></label><input id="shot-fov" type="number" step="any" min="15" max="95" required></div>
+          </div>
+          <div class="field"><label for="sequence-frames">序列总帧数 <span class="field-unit">24 帧 / 秒</span></label><input id="sequence-frames" type="number" step="1" min="24" max="480" required></div>
+          <button class="primary-action form-submit" type="submit">应用镜头修改</button>
+          <button id="replace-camera" class="secondary-action" type="button">用自由视角更新此机位</button>
+          <button id="remove-shot" class="remove-action" type="button">移除镜头</button>
+        </form>
+      </section>
+    </aside>
+
+    <aside class="outliner-area" id="outliner" aria-labelledby="outliner-title" tabindex="-1">
+      <header class="section-head">
+        <div class="head-title">
+          <svg class="icon section-icon" aria-hidden="true"><use href="/icons.svg#scene"/></svg>
+          <h2 id="outliner-title">场景清单</h2>
+        </div>
+        <span id="scene-count" class="scene-count" aria-label="对象数量"></span>
+      </header>
+      <div class="rack">
+        <div id="scene-list" class="scene-list" role="group" aria-label="选择场景对象"></div>
+        <div class="add-objects" role="group" aria-label="向场景添加对象">
+          <button id="add-actor" class="rack-action" type="button" aria-label="添加演员" title="添加演员">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg>演员
+          </button>
+          <button id="add-prop" class="rack-action" type="button" aria-label="添加方块道具" title="添加方块道具">
+            <svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"/></svg>方块道具
+          </button>
+        </div>
+      </div>
+      <details class="desk-notes">
+        <summary>
+          <svg class="icon" aria-hidden="true"><use href="/icons.svg#book"/></svg>
+          操作备忘
+          <svg class="icon fold-arrow" aria-hidden="true"><use href="/icons.svg#chevron"/></svg>
+        </summary>
+        <dl>
+          <dt>走位</dt><dd>选演员，设置起点与终点。拖动播放头检查位置。</dd>
+          <dt>剪辑</dt><dd>用自由视角取景，在播放头处插入镜头。切到镜头视角查看剪辑。</dd>
+          <dt>布景</dt><dd>检查提案，再生成预览。点击「采用布景」才会修改项目。</dd>
+        </dl>
+      </details>
+    </aside>
+  </main>
+
+  <footer class="status-line" aria-label="工作台状态">
+    <div class="backend">
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#terminal"/></svg>
+      <span class="backend-label">本机服务</span>
+      <span id="backend-status">待检测</span>
+    </div>
+    <span id="status" role="status" aria-live="polite" aria-atomic="true">选择对象调整走位，或从布景提案开始。</span>
+    <progress id="progress" max="100" aria-label="当前任务进度" hidden></progress>
+    <a id="download" class="download-link" download hidden>
+      <svg class="icon" aria-hidden="true"><use href="/icons.svg#download"/></svg>下载 MP4
+    </a>
+  </footer>
+</body>
+</html>

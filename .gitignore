@@ -1,0 +1,11 @@
+.DS_Store
+.env
+.env.*
+!.env.example
+.claycue/
+__pycache__/
+*.py[cod]
+*.log
+*.claycue.json
+node_modules/
+docs/plans/*-implementation.md
