@@ -1,6 +1,8 @@
-# 接自己的建模 API
+# Configure the modeling agent
 
-`.env` 放在 `studio.py` 旁边。复制仓库自带的 `.env.example`，编辑副本，保留示例文件不变。以下是字段格式，域名和模型名都是占位符：
+English · [简体中文](model-setup.zh-CN.md) · [Back to ClayCue](../README.md)
+
+Copy `.env.example` to `.env` next to `studio.py`. Edit the copy, not the example. Replace the address and model ID below with the provider’s values and put your own API key on the third line.
 
 ```dotenv
 CLAYCUE_MODEL_URL=https://your-provider.example/v1
@@ -9,23 +11,23 @@ CLAYCUE_API_KEY=
 CLAYCUE_BLENDER=
 ```
 
-把自己的 Key 填在第三行。第四行只有在程序找不到 Blender 时才需要填：要给可执行文件路径，不是包含它的文件夹。保存后，停止并重新运行 `python3 studio.py`，再刷新浏览器。底部应出现「模型已配置」。这表示三个配置项均非空，**不表示供应商已经接受这个 Key**。
+Set the fourth line only if ClayCue cannot find Blender; use the executable, not the containing folder. Stop and restart `python3 studio.py` and refresh the desk. The message **模型已配置** means the three model settings are present. It does not confirm that the provider accepts the key.
 
-模型服务需接受 `POST /chat/completions`、Bearer 认证和 `messages`，并在 `choices[0].message.content` 中返回文本。地址既可以写完整接口，也可以写 API base；ClayCue 在 base 后补 `/chat/completions`，不会自行猜测是否该加 `/v1`。远程地址必须使用 HTTPS。Shell 环境中的同名配置优先于 `.env`。
+The provider must accept `POST /chat/completions`, Bearer authentication and `messages`, and return text in `choices[0].message.content`. Supply the complete endpoint or an API base. For a base, ClayCue appends `/chat/completions` but does not guess whether `/v1` is required. Remote endpoints must use HTTPS. Shell environment variables override values in `.env`.
 
-## 谁会收到什么
+## When data leaves the desk
 
-选「使用已配置的模型」，把需求写具体，例如：在后墙右侧放一个双层工具架，给演员之间留出通道。点击「向模型请求提案」时，本机服务把描述、项目名称、演员起终点、已有布景名称及位置和机位摘要发给你配置的供应商。不会把项目文件、布景网格或 API Key 传给网页；本机服务直接向供应商认证。
+Select the configured model (使用已配置的模型) and describe a set piece, for example: “Put a low rack against the right wall and leave room between the actors.” Clicking **向模型请求提案** sends the brief, project title and a compact summary of actor marks, set names and positions, and cameras to your chosen provider. The local service authenticates the request. It does not send the full project file or scene meshes to the model and does not expose the key in the browser.
 
-参考图是可选项，只支持 1.5 MiB 以内的 PNG / JPEG。你必须勾选同意发送，它才会随本次提案一并提交给模型。模型根据图片给出近似布景，不会从单张照片精确重建尺寸。如果供应商只接受文字，取消选择图片即可。
+PNG and JPEG references are optional, up to 1.5 MiB each; this version attaches one image per request. An image is sent only with explicit consent for that submission. The model can propose an approximate layout from what it sees; it does not recover precise measurements from one photo. If the provider only handles text, leave the image out.
 
-服务商可能对这个请求收费。「用 Blender 生成预览」、采用布景、撤销和导出都在本机进行，不会再调用模型。超时后，程序也不会代你重发；仍请以供应商的请求记录为准。不要把 Key 写进项目文件、问题截图或 Git 提交。`.env` 默认不进入 Git，也不对浏览器提供下载。
+The provider may bill a model submission. Building the preview in Blender, accepting it and exporting video do not make another model call. ClayCue does not resubmit on timeout. Check the provider’s records if a response is lost. Do not include your key in project files, screenshots or commits. Git ignores `.env` and the desk does not serve it over HTTP.
 
-## 遇到错误时
+## If something goes wrong
 
-- 「未找到 Blender」：检查 `CLAYCUE_BLENDER` 指向的文件能否独立启动，重启服务。
-- 模型 HTTP 401 / 403：核对 Key 是否属于这个供应商、是否允许调用该模型。只支持 Responses API 的服务不能直接接到这个适配器。
-- 「没有返回合法的搭景提案」：这次输出没有通过几何或格式检查。原场景没有改动。可以缩小范围，例如只要求一组桌椅，由你决定是否再发一次。
-- 草稿提示「请保存文件」：浏览器存储空间不足，点击「保存」下载项目。清空浏览器数据也会清掉本机草稿，但不影响下载的文件。
+- **Blender not found:** check that `CLAYCUE_BLENDER` points to an executable, then restart.
+- **HTTP 401 or 403:** verify the key and model access with your provider. An endpoint that only supports the Responses API is not compatible with this adapter.
+- **Invalid proposal:** the response failed format or geometry checks. The scene is unchanged. You can narrow the brief and decide whether to submit again.
+- **Save-file warning:** the browser may be out of draft storage. Click **保存** to download the project. Clearing browser data removes its draft, not a downloaded file.
 
-固定示例不需要 API Key。这个版本没有内置模型、共享测试 Key 或付费生成额度。
+The fixed sample needs no API key. This release ships no model weights, shared key or generation credits.

@@ -1,4 +1,6 @@
-# A scene you can take home
+# Scene format and export
+
+English · [简体中文](format.zh-CN.md) · [Back to ClayCue](../README.md)
 
 A project is UTF-8 JSON. Open it with the file picker or save a copy from the header. The format tag is `claycue/1`. A project contains no session IDs, absolute mesh paths, external asset URLs or provider settings. Files made by ClayCue may include a random identifier in each mesh group; it identifies the group, not a credential.
 

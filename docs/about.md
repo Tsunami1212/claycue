@@ -1,7 +1,11 @@
-# ClayCue 简介
+# About ClayCue
 
-**一句话：** 给编剧和导演用的本地 3D 排演台。把演员、走位和切镜先定下来，需要什么景，再让自己的 AI 模型提案、Blender 搭出来。
+English · [简体中文](about.zh-CN.md) · [Back to ClayCue](../README.md)
 
-**适合放在项目介绍里的例子：** 两个演员在装卸间碰面，全景拍进门，近景拍两人站定。导演想试试左侧多一个检验架会不会挡人。可以生成布景预览，拖动播放头，直接看架子和演员在镜头里的关系。觉得碍事就放弃，原来的走位还在。想给同事接着调，发项目文件；只想让对方看剪辑，发 MP4。
+ClayCue is a 3D director’s desk with a set-building agent for people who already use a canvas to plan shots. A writer or director can settle a piece of blocking without asking the rest of the team to move their boards, references or shot notes into another app.
 
-**演示时最好交代的一点：** 仓库短片用的是固定示例。下载的人可以先看真实 Blender 做出的网格、导出自己的版本，再决定接哪家的模型。只有自己写指令让 Agent 出提案才需要模型服务。不要把这段示例说成已验证某家模型的出片质量。
+Take the loading-bay scene: two actors meet, first in a wide shot and then in a closer one. Would a rack beside the entrance get in the way? The agent can propose the rack and Blender can build it. The director can check both shots before accepting the prop; neither camera nor actor moves unless the director edits it. The [bundled take](../README.md) demonstrates that workflow with a labeled, fixed proposal, not a live model result.
+
+For a team, the useful handoff is a pair of files. The MP4 goes on the board for review. The accompanying project keeps the meshes, marks and cuts so the next person can reopen the actual take. An existing board that accepts video needs no ClayCue plug-in to use the film. A team building its own canvas can implement a director card and attach both files to the same shot. Returning assets to that card automatically requires host development; it is not included in v0.1.0.
+
+[Canvas integration guide](canvas-integration.md) · [Scene format](format.md)

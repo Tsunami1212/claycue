@@ -1,0 +1,20 @@
+{
+  "nodes": [
+    {
+      "id": "shot-note", "type": "text", "x": 0, "y": 0, "width": 285, "height": 215,
+      "text": "**Loading bay · Take 01**\n\nWatch the five-second cut. To change a mark, open loading-bay.json in ClayCue.\n\n装卸间：看片点视频，改走位用 ClayCue 打开 JSON。"
+    },
+    {
+      "id": "preview-file", "type": "file", "x": 365, "y": -105, "width": 480, "height": 310,
+      "file": "loading-bay.mp4"
+    },
+    {
+      "id": "editable-file", "type": "file", "x": 365, "y": 260, "width": 325, "height": 160,
+      "file": "loading-bay.json"
+    }
+  ],
+  "edges": [
+    {"id":"watch","fromNode":"shot-note","fromSide":"right","toNode":"preview-file","toSide":"left"},
+    {"id":"edit","fromNode":"shot-note","fromSide":"right","toNode":"editable-file","toSide":"left"}
+  ]
+}
